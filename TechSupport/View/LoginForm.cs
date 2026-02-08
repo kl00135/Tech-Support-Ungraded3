@@ -1,3 +1,4 @@
+using TechSupport.Controller;
 using TechSupport.View;
 
 namespace TechSupport
@@ -8,12 +9,15 @@ namespace TechSupport
     /// <seealso cref="System.Windows.Forms.Form" />
     public partial class LoginForm : Form
     {
+        private readonly LoginController _loginController;
         /// <summary>
         /// Initializes a new instance of the a LoginForm.
         /// </summary>
         public LoginForm()
         {
             InitializeComponent();
+
+            _loginController = new LoginController(AppConfig.ConnectionString);
         }
 
         /// <summary>
@@ -49,24 +53,29 @@ namespace TechSupport
         /// <summary>
         /// Handles login button click and validates credentials.
         /// </summary>
-        private void LoginButton_Click(object sender, EventArgs e)
+        private void loginButton_Click(object sender, EventArgs e)
         {
-            string username = usernameTextBox.Text;
+            string username = usernameTextBox.Text.Trim();
             string password = passwordTextBox.Text;
 
-            if (username == "jane" && password == "test1234")
+            bool authenticated = _loginController.Authenticate(username, password);
+
+            if (authenticated)
             {
-                MainDashboard form = new MainDashboard();
-                form.FormClosed += (s, args) => this.Close();
-                form.Show();
                 this.Hide();
+                var dashboard = new MainDashboard();
+                dashboard.Show();
             }
             else
             {
-                errorMessageLabel.Text = "Invalid username/password";
-                errorMessageLabel.Visible = true;
+                MessageBox.Show(
+                    "Invalid username or password.",
+                    "Login Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
-
         }
     }
 }
+

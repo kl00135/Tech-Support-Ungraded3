@@ -90,7 +90,7 @@
             loginButton.TabIndex = 5;
             loginButton.Text = "Login";
             loginButton.UseVisualStyleBackColor = true;
-            loginButton.Click += LoginButton_Click;
+            loginButton.Click += loginButton_Click;
             // 
             // LoginForm
             // 
